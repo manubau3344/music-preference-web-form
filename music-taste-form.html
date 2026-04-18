@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Music Taste Form</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #1e3c72, #2a5298);
+      color: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .container {
+      background: rgba(0, 0, 0, 0.7);
+      padding: 25px;
+      border-radius: 12px;
+      width: 400px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      margin-top: 10px;
+      font-weight: bold;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+      border-radius: 6px;
+      border: none;
+    }
+
+    input[type="checkbox"] {
+      width: auto;
+      margin-right: 8px;
+    }
+
+    .checkbox-group {
+      margin-top: 5px;
+    }
+
+    button {
+      width: 100%;
+      margin-top: 15px;
+      padding: 10px;
+      background: #00c6ff;
+      border: none;
+      border-radius: 8px;
+      color: #000;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #00a2cc;
+    }
+
+    .output {
+      margin-top: 15px;
+      padding: 10px;
+      background: #222;
+      border-radius: 8px;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h2>🎵 Music Taste Form</h2>
+
+  <form id="musicForm">
+    <label>Name:</label>
+    <input type="text" id="name" required>
+
+    <label>Age:</label>
+    <input type="number" id="age" required>
+
+    <label>Favorite Genre:</label>
+    <select id="genre">
+      <option>Pop</option>
+      <option>Rock</option>
+      <option>Hip-Hop</option>
+      <option>Classical</option>
+      <option>EDM</option>
+      <option>Punjabi</option>
+    </select>
+
+    <label>Preferred Language:</label>
+    <select id="language">
+      <option>English</option>
+      <option>Hindi</option>
+      <option>Punjabi</option>
+      <option>Other</option>
+    </select>
+
+    <label>Favorite Artists:</label>
+    <textarea id="artist" placeholder="Write your favorite artists..."></textarea>
+
+    <label>Listening Time:</label>
+    <div class="checkbox-group">
+      <input type="checkbox" value="Morning"> Morning<br>
+      <input type="checkbox" value="Afternoon"> Afternoon<br>
+      <input type="checkbox" value="Night"> Night
+    </div>
+
+    <button type="submit">Submit</button>
+  </form>
+
+  <div class="output" id="output"></div>
+</div>
+
+<script>
+  document.getElementById("musicForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    let name = document.getElementById("name").value;
+    let age = document.getElementById("age").value;
+    let genre = document.getElementById("genre").value;
+    let language = document.getElementById("language").value;
+    let artist = document.getElementById("artist").value;
+
+    let times = [];
+    document.querySelectorAll("input[type='checkbox']:checked").forEach(cb => {
+      times.push(cb.value);
+    });
+
+    let outputDiv = document.getElementById("output");
+    outputDiv.style.display = "block";
+
+    outputDiv.innerHTML = `
+      <h3>Your Music Profile 🎧</h3>
+      <p><strong>Name:</strong> ${name}</p>
+      <p><strong>Age:</strong> ${age}</p>
+      <p><strong>Favorite Genre:</strong> ${genre}</p>
+      <p><strong>Language:</strong> ${language}</p>
+      <p><strong>Artists:</strong> ${artist}</p>
+      <p><strong>Listening Time:</strong> ${times.join(", ") || "None"}</p>
+    `;
+  });
+</script>
+
+</body>
+</html>
